@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Contacts API",
+    "description": "Contacts API - Run after `docker compose up`. Base URL: http://localhost:8080",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Contact",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "John Doe",
+              "type": "text",
+              "description": "Required"
+            },
+            {
+              "key": "email",
+              "value": "john@example.com",
+              "type": "text",
+              "description": "Required, must contain @"
+            },
+            {
+              "key": "phone",
+              "value": "+1234567890",
+              "type": "text",
+              "description": "Optional"
+            },
+            {
+              "key": "picture",
+              "type": "file",
+              "src": [],
+              "description": "Optional - Select an image file"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        },
+        "description": "Create a new contact. Uses multipart/form-data. Name and email are required."
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "url": { "raw": "{{baseUrl}}/api/contacts" }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+1234567890\",\n  \"picture\": null,\n  \"createdAt\": \"2025-01-15T10:30:00\",\n  \"updatedAt\": \"2025-01-15T10:30:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get All Contacts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts"]
+        },
+        "description": "Retrieve all contacts."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/contacts" }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "[\n  {\n    \"id\": 1,\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"phone\": \"+1234567890\",\n    \"picture\": \"contacts/abc-123.jpg\",\n    \"createdAt\": \"2025-01-15T10:30:00\",\n    \"updatedAt\": \"2025-01-15T10:30:00\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"Jane Smith\",\n    \"email\": \"jane@example.com\",\n    \"phone\": null,\n    \"picture\": null,\n    \"createdAt\": \"2025-01-15T11:00:00\",\n    \"updatedAt\": \"2025-01-15T11:00:00\"\n  }\n]"
+        }
+      ]
+    },
+    {
+      "name": "Get Contact by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{id}}"]
+        },
+        "description": "Retrieve a single contact by ID. Set the 'id' collection variable or edit the path."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/contacts/1" }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+1234567890\",\n  \"picture\": \"contacts/abc-123.jpg\",\n  \"createdAt\": \"2025-01-15T10:30:00\",\n  \"updatedAt\": \"2025-01-15T10:30:00\"\n}"
+        },
+        {
+          "name": "404 Not Found",
+          "originalRequest": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/contacts/999" }
+          },
+          "status": "Not Found",
+          "code": 404,
+          "_postman_previewlanguage": "json",
+          "header": [],
+          "body": ""
+        }
+      ]
+    },
+    {
+      "name": "Update Contact",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "name",
+              "value": "John Updated",
+              "type": "text",
+              "description": "Required"
+            },
+            {
+              "key": "email",
+              "value": "john.updated@example.com",
+              "type": "text",
+              "description": "Required, must contain @"
+            },
+            {
+              "key": "phone",
+              "value": "+1111111111",
+              "type": "text",
+              "description": "Optional"
+            },
+            {
+              "key": "picture",
+              "type": "file",
+              "src": [],
+              "description": "Optional - Select new image to replace existing"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{id}}"]
+        },
+        "description": "Update an existing contact. Uses multipart/form-data. Set the 'id' variable."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "url": { "raw": "{{baseUrl}}/api/contacts/1" }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [{ "key": "Content-Type", "value": "application/json" }],
+          "body": "{\n  \"id\": 1,\n  \"name\": \"John Updated\",\n  \"email\": \"john.updated@example.com\",\n  \"phone\": \"+1111111111\",\n  \"picture\": \"contacts/xyz-456.png\",\n  \"createdAt\": \"2025-01-15T10:30:00\",\n  \"updatedAt\": \"2025-01-15T12:00:00\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Delete Contact",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/contacts/{{id}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "contacts", "{{id}}"]
+        },
+        "description": "Delete a contact by ID. Returns 204 No Content on success. Set the 'id' variable."
+      },
+      "response": [
+        {
+          "name": "204 No Content",
+          "originalRequest": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/api/contacts/1" }
+          },
+          "status": "No Content",
+          "code": 204,
+          "_postman_previewlanguage": "text",
+          "header": [],
+          "body": ""
+        }
+      ]
+    }
+  ]
+}
