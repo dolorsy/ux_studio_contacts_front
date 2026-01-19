@@ -181,7 +181,21 @@ const handleDeletePicture = () => {
 }
 
 const handleDone = () => {
+  // Validate required fields
   if (!formData.value.name.trim()) {
+    alert('Please enter a name')
+    return
+  }
+
+  if (!formData.value.email.trim()) {
+    alert('Please enter an email address')
+    return
+  }
+
+  // Basic email validation
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  if (!emailRegex.test(formData.value.email.trim())) {
+    alert('Please enter a valid email address')
     return
   }
 
@@ -206,8 +220,8 @@ const handleDone = () => {
   const contactData: Omit<Contact, 'id' | 'createdAt' | 'updatedAt'> = {
     firstName,
     lastName,
-    email: formData.value.email || '',
-    phone: formData.value.phone || '',
+    email: formData.value.email.trim(),
+    phone: formData.value.phone.trim() || '',
     profilePicture
   }
 

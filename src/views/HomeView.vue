@@ -143,8 +143,10 @@ const handleSave = async (contactData: Omit<Contact, 'id' | 'createdAt' | 'updat
     }
     closeModal()
   } catch (error) {
-    // Error is already handled in the store
+    // Error is already handled in the store, but show user-friendly message
+    const errorMessage = error instanceof Error ? error.message : 'Failed to save contact'
     console.error('Failed to save contact:', error)
+    alert(`Error: ${errorMessage}`)
   }
 }
 
